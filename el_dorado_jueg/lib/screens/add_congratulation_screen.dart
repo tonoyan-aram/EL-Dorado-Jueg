@@ -7,7 +7,6 @@ import '../constants/app_colors.dart';
 import '../constants/app_constants.dart';
 import '../widgets/tag_selector.dart';
 import '../widgets/confetti_widget.dart';
-import '../widgets/lottie_animation_widget.dart';
 import 'congratulation_templates_screen.dart';
 
 class AddCongratulationScreen extends StatefulWidget {

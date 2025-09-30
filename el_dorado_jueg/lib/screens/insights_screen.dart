@@ -22,7 +22,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Аналитика поздравлений'),
+        title: const Text('Congratulation Analytics'),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {

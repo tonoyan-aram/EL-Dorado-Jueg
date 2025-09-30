@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/congratulation_provider.dart';
 import '../constants/app_colors.dart';
-import '../constants/app_constants.dart';
-import '../models/congratulation.dart';
 
 class CongratulationCalendarScreen extends StatefulWidget {
   const CongratulationCalendarScreen({super.key});
@@ -21,7 +19,7 @@ class _CongratulationCalendarScreenState extends State<CongratulationCalendarScr
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Календарь поздравлений'),
+        title: const Text('Congratulation Calendar'),
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
         actions: [
@@ -98,7 +96,7 @@ class _CongratulationCalendarScreenState extends State<CongratulationCalendarScr
         children: [
           // Weekday headers
           Row(
-            children: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
+            children: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
                 .map((day) => Expanded(
                       child: Center(
                         child: Text(
@@ -225,7 +223,7 @@ class _CongratulationCalendarScreenState extends State<CongratulationCalendarScr
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Поздравления на ${_getFormattedDate(_selectedDate)}',
+                'Congratulations for ${_getFormattedDate(_selectedDate)}',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -244,7 +242,7 @@ class _CongratulationCalendarScreenState extends State<CongratulationCalendarScr
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'Нет поздравлений на эту дату',
+                          'No congratulations for this date',
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             color: AppColors.textSecondary,
                           ),
@@ -317,18 +315,19 @@ class _CongratulationCalendarScreenState extends State<CongratulationCalendarScr
 
   String _getMonthYear(DateTime date) {
     const months = [
-      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
-      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
     ];
     return '${months[date.month - 1]} ${date.year}';
   }
 
   String _getFormattedDate(DateTime date) {
     const months = [
-      'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-      'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
     ];
     return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
 }
+
 
